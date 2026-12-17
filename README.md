@@ -69,7 +69,7 @@ Android Manifest me INTERNET aur RECORD_AUDIO permission chahiye. Workflow ye ap
 - **Offline:** voice recognition tabhi offline chalega jab phone me Google ki offline bhasha download ho. Gemini ka jawab internet ke bina nahi aata.
 - **Premium:** abhi "Upgrade" sirf test unlock hai. Asli payment ke liye Google Play Billing judna baaki hai.
 
-## Roadmap
+## Roadmap 
 
 - Camera Vision (Gemini multimodal)
 - Phone Control (Wi-Fi, brightness, DND) via Accessibility service
@@ -80,4 +80,4 @@ Android Manifest me INTERNET aur RECORD_AUDIO permission chahiye. Workflow ye ap
 
 ## License
 
-Personal project. Apni zarurat ke hisaab se badlo.
+Personal project. Apni zarurat ke hisaab se badlo. VADAENT INDIA 
