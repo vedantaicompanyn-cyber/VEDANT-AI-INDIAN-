@@ -133,8 +133,7 @@ class _ToolsScreenState extends State<ToolsScreen>
                               animation: _c,
                               builder: (_, __) => CustomPaint(
                                 size: const Size(64, 64),
-                                painter:
-                                    ToolPainter(t.id, _c.value, t.color),
+                                painter: ToolPainter(t.id, _c.value, t.color),
                               ),
                             ),
                             if (locked)
@@ -251,8 +250,7 @@ class ToolPainter extends CustomPainter {
                 Rect.fromLTWH(w * .06, h * .15, w * .88, h * .7),
                 const Radius.circular(6)),
             st);
-        canvas.drawLine(Offset(w * .06, h * .3), Offset(w * .94, h * .3),
-            st..strokeWidth = 1.2);
+        canvas.drawLine(Offset(w * .06, h * .3), Offset(w * .94, h * .3), st);
         for (int i = 0; i < 3; i++) {
           canvas.drawCircle(Offset(w * .15 + i * 7, h * .225), 2, fill);
         }
@@ -308,10 +306,8 @@ class ToolPainter extends CustomPainter {
       case 'apps':
         for (int i = 0; i < 3; i++) {
           for (int j = 0; j < 3; j++) {
-            canvas.drawCircle(
-                Offset(w * (.2 + i * .3), h * (.2 + j * .3)),
-                3.5 + 2.5 * sin(tt - (i + j) * 0.9),
-                fill);
+            canvas.drawCircle(Offset(w * (.2 + i * .3), h * (.2 + j * .3)),
+                3.5 + 2.5 * sin(tt - (i + j) * 0.9), fill);
           }
         }
         break;
@@ -321,4 +317,33 @@ class ToolPainter extends CustomPainter {
           return c + Offset(cos(a), sin(a)) * (w * .32);
         });
         final thin = Paint()
-          ..style = PaintingSty
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1
+          ..color = color.withOpacity(0.5);
+        for (final p in pts) {
+          canvas.drawLine(c, p, thin);
+        }
+        for (int i = 0; i < 5; i++) {
+          canvas.drawLine(pts[i], pts[(i + 1) % 5], thin);
+          canvas.drawCircle(pts[i], 3 + 1.5 * sin(tt + i), fill);
+        }
+        canvas.drawCircle(c, 5, fill);
+        break;
+      case 'theme':
+        for (int i = 0; i < 6; i++) {
+          final p = Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 7
+            ..color = HSVColor.fromAHSV(1, i * 60.0, 0.8, 1).toColor();
+          canvas.drawArc(Rect.fromCircle(center: c, radius: w * .3),
+              tt + i * _tau / 6, _tau / 6 - 0.08, false, p);
+        }
+        break;
+      default:
+        canvas.drawCircle(c, w * .3, st);
+    }
+  }
+
+  @override
+  bool shouldRepaint(ToolPainter old) => true;
+}
